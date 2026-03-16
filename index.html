@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Supermarket - Professional POS System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Add CDNs for exports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Updated Login Screen (Landing Page) -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo-header">
+                    <i class="fas fa-cash-register logo-icon"></i>
+                    <h1>Mini Supermarket POS</h1>
+                    <p>Admin's Professional Business Management System</p>
+                </div>
+                
+                <div class="login-form">
+                    <h2>Secure Login to Your Account</h2>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter username" value="admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" value="admin123">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Login as:</label>
+                        <select id="role">
+                            <option value="admin">Admin</option>
+                            <option value="manager">Sales Manager</option>
+                            <option value="cashier">Cashier</option>
+                        </select>
+                    </div>
+                    <button id="login-btn" class="btn-primary">Login</button>
+                    
+                    <!-- Footer Section -->
+                    <div class="landing-footer">
+                        <div class="footer-content">
+                            <p>Designed by Charles Ngumo</p>
+                            <p class="contact-info">
+                                For queries reach out via:
+                            </p>
+                            <div class="contact-methods">
+                                <div class="contact-method">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>WhatsApp: 0115899561</span>
+                                </div>
+                                <div class="contact-method">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Email: chngumo@gmail.com</span>
+                                </div>
+                            </div>
+                            <p class="copyright">© 2024 Mini Supermarket POS. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard" class="screen">
+            <!-- Header -->
+            <header class="dashboard-header" id="dashboard-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <i class="fas fa-store"></i>
+                        <h2>Mini Supermarket</h2>
+                    </div>
+                    <div class="user-info">
+                        <span id="logged-in-user">Not Logged In</span>
+                        <span id="user-role">Guest</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="logout-btn" class="btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Sidebar -->
+                <aside class="sidebar" id="sidebar">
+                    <nav class="nav-menu">
+                        <ul>
+                            <li><a href="#" class="nav-link active" data-page="dashboard-home"><i class="fas fa-home"></i> Dashboard</a></li>
+                            <li><a href="#" class="nav-link" data-page="pos" id="pos-nav"><i class="fas fa-shopping-cart"></i> POS System</a></li>
+                            <li><a href="#" class="nav-link" data-page="products" id="products-nav"><i class="fas fa-boxes"></i> Products</a></li>
+                            <li><a href="#" class="nav-link" data-page="sales" id="sales-nav"><i class="fas fa-chart-line"></i> Sales & Reports</a></li>
+                            <li><a href="#" class="nav-link" data-page="cashiers" id="cashiers-nav"><i class="fas fa-users"></i> Cashiers</a></li>
+                            <li><a href="#" class="nav-link" data-page="customers" id="customers-nav"><i class="fas fa-user-friends"></i> Customers</a></li>
+                            <li><a href="#" class="nav-link" data-page="unclassified-products" id="unclassified-nav"><i class="fas fa-question-circle"></i> Unclassified Products</a></li>
+                            <li><a href="#" class="nav-link" data-page="settings" id="settings-nav"><i class="fas fa-cog"></i> Settings</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="system-info">
+                        <p><i class="fas fa-info-circle"></i> <span id="system-date">Loading...</span></p>
+                        <p><i class="fas fa-sync-alt"></i> All data syncs to Admin</p>
+                    </div>
+                </aside>
+
+                <!-- Content Pages -->
+                <div class="content-pages">
+                    <!-- Dashboard Home -->
+                    <div class="content-page active" id="dashboard-home">
+                        <div class="page-header">
+                            <h2><i class="fas fa-home"></i> Dashboard Overview</h2>
+                            <p>Welcome back, <span id="welcome-user">Guest</span>. Here's your business at a glance.</p>
+                        </div>
+                        
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #4CAF50;">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="total-sales">KES 0.00</h3>
+                                    <p>Today's Sales</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #2196F3;">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="total-transactions">0</h3>
+                                    <p>Today's Transactions</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #FF9800;">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="low-stock-items">0</h3>
+                                    <p>Low Stock Items</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #9C27B0;">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="active-cashiers">0</h3>
+                                    <p>Active Cashiers</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cashier Stats -->
+                        <div id="cashier-stats-container" style="display: none;">
+                            <div class="stats-cards">
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #4CAF50;">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 id="cashier-today-sales">KES 0.00</h3>
+                                        <p>Your Today's Sales</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #2196F3;">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 id="cashier-today-transactions">0</h3>
+                                        <p>Your Today's Transactions</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #FF9800;">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 id="cashier-total-sales">KES 0.00</h3>
+                                        <p>Your Total Sales</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #9C27B0;">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3 id="cashier-rank">-</h3>
+                                        <p>Your Performance Rank</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-row">
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-chart-bar"></i> Sales Trend (Last 7 Days)</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="sales-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alert-list" id="low-stock-list">
+                                            <!-- Low stock items will be populated here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-history"></i> Recent Transactions</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Cashier</th>
+                                            <th>Items</th>
+                                            <th>Amount</th>
+                                            <th>Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-transactions">
+                                        <!-- Recent transactions will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- POS System -->
+                    <div class="content-page" id="pos">
+                        <div class="page-header">
+                            <h2><i class="fas fa-shopping-cart"></i> Point of Sale</h2>
+                            <p>Scan products, add to cart, and complete transactions.</p>
+                        </div>
+                        
+                        <div class="pos-container">
+                            <!-- Scanner Section -->
+                            <div class="scanner-section">
+                                <h3><i class="fas fa-barcode"></i> Product Scanner</h3>
+                                <div class="scanner-input">
+                                    <input type="text" id="barcode-input" placeholder="Enter product barcode or search by name" autofocus>
+                                    <button id="scan-btn" class="btn-primary">
+                                        <i class="fas fa-search"></i> Scan/Search
+                                    </button>
+                                </div>
+                                <div class="scanner-result" id="scanner-result">
+                                    <!-- Scanner results will appear here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Cart Section -->
+                            <div class="cart-section">
+                                <div class="cart-header">
+                                    <h3><i class="fas fa-shopping-basket"></i> Current Sale</h3>
+                                    <div class="cart-info">
+                                        <span>Items: <strong id="cart-count">0</strong></span>
+                                        <span>Total: <strong id="cart-total">KES 0.00</strong></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="cart-items" id="cart-items">
+                                    <div class="empty-cart">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <p>No items in cart. Scan or add products to begin.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="cart-actions">
+                                    <button id="clear-cart-btn" class="btn-secondary btn-medium">
+                                        <i class="fas fa-trash"></i> Clear Cart
+                                    </button>
+                                    <button id="checkout-btn" class="btn-success btn-medium">
+                                        <i class="fas fa-credit-card"></i> Complete Sale (KES <span id="checkout-total">0.00</span>)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Management -->
+                    <div class="content-page" id="products">
+                        <div class="page-header">
+                            <h2><i class="fas fa-boxes"></i> Product Management</h2>
+                            <p>Add, edit, or remove products from inventory.</p>
+                        </div>
+                        
+                        <div class="products-management">
+                            <div class="products-header">
+                                <button id="add-product-btn" class="btn-primary">
+                                    <i class="fas fa-plus"></i> Add New Product
+                                </button>
+                                <button id="import-data-btn" class="btn-success">
+                                    <i class="fas fa-file-import"></i> Import Data
+                                </button>
+                                <div class="search-box">
+                                    <input type="text" id="product-search" placeholder="Search products...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="products-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Barcode</th>
+                                            <th>Product Name</th>
+                                            <th>Category</th>
+                                            <th>Price (KES)</th>
+                                            <th>VAT Amount</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Added By</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body">
+                                        <!-- Products will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sales & Reports -->
+                    <div class="content-page" id="sales">
+                        <div class="page-header">
+                            <h2><i class="fas fa-chart-line"></i> Sales & Reports</h2>
+                            <p id="sales-page-description">View sales trends, cashier performance, and generate reports.</p>
+                        </div>
+                        
+                        <div class="sales-filters">
+                            <div class="filter-group">
+                                <label>Date Range:</label>
+                                <select id="report-period">
+                                    <option value="today">Today</option>
+                                    <option value="yesterday">Yesterday</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                            <div class="filter-group" id="custom-date-range" style="display: none;">
+                                <label>From:</label>
+                                <input type="date" id="date-from">
+                                <label>To:</label>
+                                <input type="date" id="date-to">
+                            </div>
+                            <div class="filter-group">
+                                <button id="generate-report-btn" class="btn-primary">
+                                    <i class="fas fa-filter"></i> Apply Filter
+                                </button>
+                                <div class="export-dropdown" id="export-dropdown-container" style="display: none;">
+                                    <button id="export-dropdown-btn" class="btn-secondary">
+                                        <i class="fas fa-file-export"></i> Export Report
+                                    </button>
+                                    <div class="export-options" id="export-options">
+                                        <a href="#" class="export-option" data-type="csv">
+                                            <i class="fas fa-file-csv"></i> Export as CSV
+                                        </a>
+                                        <a href="#" class="export-option" data-type="pdf">
+                                            <i class="fas fa-file-pdf"></i> Export as PDF
+                                        </a>
+                                        <a href="#" class="export-option" data-type="excel">
+                                            <i class="fas fa-file-excel"></i> Export as Excel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Report summary -->
+                        <div id="report-summary">
+                            <!-- Report summary will be populated here -->
+                        </div>
+                        
+                        <!-- Cashier report -->
+                        <div id="cashier-report" style="display: none;">
+                            <!-- Cashier's personal report will be populated here -->
+                        </div>
+                        
+                        <div class="dashboard-row" id="admin-charts" style="display: none;">
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-chart-pie"></i> Sales by Category</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="category-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-user-chart"></i> Top Cashiers</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="cashier-performance" id="cashier-performance">
+                                            <!-- Cashier performance will be populated here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-list"></i> Detailed Sales Report</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr id="sales-report-header">
+                                            <th>Receipt Number</th>
+                                            <th>Date & Time</th>
+                                            <th>Cashier</th>
+                                            <th>Items Sold</th>
+                                            <th>Total Amount</th>
+                                            <th>Total VAT</th>
+                                            <th>Payment Method</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sales-report-body">
+                                        <!-- Sales data will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Added Charts -->
+                        <div class="dashboard-row">
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-chart-bar"></i> Sales Trends (Bar Graph)</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="sales-bar-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3><i class="fas fa-chart-area"></i> Sales Histogram</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="sales-histogram"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cashiers Management -->
+                    <div class="content-page" id="cashiers">
+                        <div class="page-header">
+                            <h2><i class="fas fa-users"></i> Cashier Management</h2>
+                            <p>Add, remove, or manage cashier accounts. (Admin only)</p>
+                        </div>
+                        
+                        <div class="password-management">
+                            <h3><i class="fas fa-lock"></i> Password Management</h3>
+                            <p class="section-description">Manage user passwords securely. Generate strong passwords and view history.</p>
+                            <div class="password-actions">
+                                <button id="reset-all-passwords-btn" class="btn-warning">
+                                    <i class="fas fa-redo"></i> Reset All Passwords
+                                </button>
+                                <button id="add-new-user-btn" class="btn-primary">
+                                    <i class="fas fa-user-plus"></i> Add New User
+                                </button>
+                            </div>
+                            
+                            <div class="users-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Username</th>
+                                            <th>Role</th>
+                                            <th>Password</th>
+                                            <th>Total Sales</th>
+                                            <th>Today Sales</th>
+                                            <th>Transactions</th>
+                                            <th>Status</th>
+                                            <th>Last Login</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                        <!-- Users will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3><i class="fas fa-user-shield"></i> User Permissions</h3>
+                            <div class="permissions-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Admin</th>
+                                            <th>Sales Manager</th>
+                                            <th>Cashier</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Add/Remove Cashiers</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Add Sales Manager</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Add/Edit Products</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>View All Sales Reports</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>View Own Sales Only</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Export Reports</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                            <td><i class="fas fa-times-circle no"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Process Sales (POS)</td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                            <td><i class="fas fa-check-circle yes"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3><i class="fas fa-sync-alt"></i> Data Sync Information</h3>
+                            <div class="sync-info">
+                                <p><i class="fas fa-info-circle"></i> All activities in the system are automatically synced to the Admin account in real-time.</p>
+                                <p><i class="fas fa-eye"></i> Admin can view all sales, cashier activities, product changes, and system statistics from his dashboard.</p>
+                                <p><i class="fas fa-bell"></i> Notifications for critical activities are sent to the Admin account immediately.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Page -->
+                    <div class="content-page" id="customers">
+                        <div class="page-header">
+                            <h2><i class="fas fa-user-friends"></i> Customer Management</h2>
+                            <p>View customer purchase history and details. (Admin only)</p>
+                        </div>
+                        
+                        <div class="customers-management">
+                            <div class="customers-header">
+                                <button id="add-customer-btn" class="btn-primary">
+                                    <i class="fas fa-user-plus"></i> Add New Customer
+                                </button>
+                                <div class="search-box">
+                                    <input type="text" id="customer-search" placeholder="Search customers by name or phone...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="customers-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Total Spent</th>
+                                            <th>Total Purchases</th>
+                                            <th>Last Purchase</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customers-table-body">
+                                        <!-- Customers will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Unclassified Products Page -->
+                    <div class="content-page" id="unclassified-products">
+                        <div class="page-header">
+                            <h2><i class="fas fa-question-circle"></i> Unclassified Products</h2>
+                            <p id="unclassified-description">Manage products that were scanned but not found in the system.</p>
+                        </div>
+                        
+                        <div class="unclassified-management">
+                            <div class="unclassified-header">
+                                <button id="add-unclassified-btn" class="btn-primary">
+                                    <i class="fas fa-plus"></i> Add Manually
+                                </button>
+                                <div class="search-box">
+                                    <input type="text" id="unclassified-search" placeholder="Search unclassified products...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="unclassified-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Barcode</th>
+                                            <th>Product Name</th>
+                                            <th>Price (KES)</th>
+                                            <th>Cashier</th>
+                                            <th>Date Added</th>
+                                            <th>Times Scanned</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="unclassified-table-body">
+                                        <!-- Unclassified products will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings -->
+                    <div class="content-page" id="settings">
+                        <div class="page-header">
+                            <h2><i class="fas fa-cog"></i> System Settings</h2>
+                            <p>Manage system configurations and user accounts (Admin only).</p>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3><i class="fas fa-users-cog"></i> Account Management</h3>
+                            <div class="accounts-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Username</th>
+                                            <th>Role</th>
+                                            <th>Password</th>
+                                            <th>Status</th>
+                                            <th>Last Login</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="accounts-table-body">
+                                        <!-- Accounts will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3><i class="fas fa-sliders-h"></i> System Configuration</h3>
+                            <div class="config-form">
+                                <div class="form-group">
+                                    <label for="system-name">System Name</label>
+                                    <input type="text" id="system-name" value="Mini Supermarket POS">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="vat-rate">VAT Rate (%)</label>
+                                        <input type="number" id="vat-rate" value="16" min="0" max="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="low-stock-threshold">Low Stock Threshold</label>
+                                        <input type="number" id="low-stock-threshold" value="10" min="1">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="receipt-footer">Receipt Footer Message</label>
+                                    <textarea id="receipt-footer" rows="2">Thank you for shopping with us!</textarea>
+                                </div>
+                                <button id="save-settings-btn" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save Settings
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3><i class="fas fa-database"></i> Data Management</h3>
+                            <div class="data-actions">
+                                <button id="backup-data-btn" class="btn-secondary">
+                                    <i class="fas fa-download"></i> Backup Data
+                                </button>
+                                <button id="restore-data-btn" class="btn-secondary">
+                                    <i class="fas fa-upload"></i> Restore Data
+                                </button>
+                                <button id="clear-data-btn" class="btn-warning">
+                                    <i class="fas fa-trash"></i> Clear All Data
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3><i class="fas fa-info-circle"></i> System Information</h3>
+                            <div class="system-info-details">
+                                <div class="info-item">
+                                    <strong>Version:</strong> 2.0.0
+                                </div>
+                                <div class="info-item">
+                                    <strong>Last Updated:</strong> December 2024
+                                </div>
+                                <div class="info-item">
+                                    <strong>Total Products:</strong> <span id="system-products-count">0</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Total Sales:</strong> <span id="system-total-sales">KES 0.00</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Total Customers:</strong> <span id="system-customers-count">0</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Unclassified Products:</strong> <span id="system-unclassified-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="add-product-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Product</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="add-product-form">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-barcode">Barcode *</label>
+                                <input type="text" id="product-barcode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-category">Category *</label>
+                                <select id="product-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Food & Beverages">Food & Beverages</option>
+                                    <option value="Household">Household</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Stationery">Stationery</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price">Price (KES including 16% VAT) *</label>
+                                <input type="number" id="product-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-stock">Initial Stock *</label>
+                                <input type="number" id="product-stock" min="0" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-description">Description (Optional)</label>
+                            <textarea id="product-description" rows="3"></textarea>
+                        </div>
+                        
+                        <!-- Category Management Section -->
+                        <div class="category-management" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+                            <h4 style="margin-bottom: 15px;"><i class="fas fa-tags"></i> Category Management</h4>
+                            <div class="category-actions" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <input type="text" id="new-category" placeholder="New category name" style="flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px;">
+                                <button type="button" id="add-category-btn" class="btn-primary" style="padding: 10px 15px;">
+                                    <i class="fas fa-plus"></i> Add Category
+                                </button>
+                            </div>
+                            <div class="categories-list" style="max-height: 150px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px;">
+                                <h5 style="margin-bottom: 10px;">Current Categories:</h5>
+                                <div id="categories-list-container">
+                                    <!-- Categories will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary close-modal">Cancel</button>
+                            <button type="submit" class="btn-primary">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Unclassified Product Modal -->
+        <div id="add-unclassified-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus-circle"></i> Add Unclassified Product</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="add-unclassified-form">
+                        <div class="form-group">
+                            <label for="unclassified-barcode">Barcode *</label>
+                            <input type="text" id="unclassified-barcode" required>
+                            <small class="form-text">Scan or enter the product barcode</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="unclassified-name">Product Name *</label>
+                            <input type="text" id="unclassified-name" placeholder="Enter product name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="unclassified-price">Price (KES) *</label>
+                                <input type="number" id="unclassified-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="unclassified-category">Suggested Category</label>
+                                <input type="text" id="unclassified-category" placeholder="e.g., Food & Beverages">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="unclassified-description">Description (Optional)</label>
+                            <textarea id="unclassified-description" rows="2" placeholder="Brief product description"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary close-modal">Cancel</button>
+                            <button type="submit" class="btn-primary">Add to Unclassified</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scan Unclassified Product Modal -->
+        <div id="scan-unclassified-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-barcode"></i> Product Not Found</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Product not found in system!</strong><br>
+                            Barcode: <strong id="scanned-barcode"></strong><br>
+                            Please enter product details to add it as unclassified.
+                        </div>
+                    </div>
+                    
+                    <form id="scan-unclassified-form">
+                        <input type="hidden" id="scanned-barcode-input">
+                        
+                        <div class="form-group">
+                            <label for="scanned-product-name">Product Name *</label>
+                            <input type="text" id="scanned-product-name" placeholder="Enter product name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="scanned-product-price">Price (KES) *</label>
+                                <input type="number" id="scanned-product-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="scanned-product-category">Suggested Category</label>
+                                <select id="scanned-product-category">
+                                    <option value="">Select Category</option>
+                                    <option value="Food & Beverages">Food & Beverages</option>
+                                    <option value="Household">Household</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Stationery">Stationery</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="scanned-product-description">Description (Optional)</label>
+                            <textarea id="scanned-product-description" rows="2" placeholder="Brief product description"></textarea>
+                        </div>
+                        
+                        <div class="form-check" style="margin-bottom: 20px;">
+                            <input type="checkbox" id="add-to-inventory" class="form-check-input">
+                            <label for="add-to-inventory" class="form-check-label">Also add to main inventory (Admin only)</label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary close-modal">Cancel</button>
+                            <button type="submit" class="btn-primary">Add & Continue Sale</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-credit-card"></i> Complete Sale</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="checkout-summary">
+                        <h4>Sale Summary</h4>
+                        <div class="summary-details">
+                            <p>Items: <span id="checkout-items-count">0</span></p>
+                            <p>Subtotal (Incl. VAT): <span id="checkout-subtotal">KES 0.00</span></p>
+                            <p>Total VAT (16%): <span id="checkout-tax">KES 0.00</span></p>
+                            <p class="total">Total: <span id="checkout-total-amount">KES 0.00</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <h4>Payment Method</h4>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="cash" checked>
+                                <span>Cash</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="mpesa">
+                                <span>M-Pesa</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="cash-payment-details">
+                        <div class="form-group">
+                            <label for="cash-amount">Amount Received (KES)</label>
+                            <input type="number" id="cash-amount" min="0" step="0.01" placeholder="Enter amount received" required>
+                        </div>
+                        <div class="change-display">
+                            <p>Change Due: <span id="change-amount">KES 0.00</span></p>
+                        </div>
+                    </div>
+                    
+                    <div id="mpesa-payment-details" style="display: none;">
+                        <!-- Phone number and transaction code fields will be shown here when M-Pesa is selected -->
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button type="button" class="btn-secondary close-modal">Cancel</button>
+                        <button id="confirm-checkout-btn" class="btn-success">Confirm Sale & Print Receipt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="receipt-modal" class="modal">
+            <div class="modal-content receipt-modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-receipt"></i> Sale Receipt</h3>
+                    <button id="print-receipt-btn" class="btn-secondary">
+                        <i class="fas fa-print"></i> Print Receipt
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="receipt-content">
+                        <!-- Receipt content will be generated here -->
+                    </div>
+                    <div class="receipt-actions">
+                        <button id="close-receipt-btn" class="btn-primary">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log Modal -->
+        <div id="activity-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> User Activity Logs</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="activity-log-content">
+                        <!-- Activity logs will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Purchase History Modal -->
+        <div id="customer-purchases-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-shopping-bag"></i> Customer Purchase History</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="customer-purchases-content">
+                        <!-- Customer purchases will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add User Modal -->
+        <div id="add-user-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="add-user-form">
+                        <div class="form-group">
+                            <label for="new-user-name">Full Name *</label>
+                            <input type="text" id="new-user-name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-user-username">Username *</label>
+                                <input type="text" id="new-user-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-role">Role *</label>
+                                <select id="new-user-role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="cashier">Cashier</option>
+                                    <option value="manager">Sales Manager</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-user-password">Password *</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" id="new-user-password" required style="flex: 1;">
+                                    <button type="button" id="generate-password-btn" class="btn-secondary" style="padding: 10px 15px;">
+                                        <i class="fas fa-redo"></i> Generate
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-email">Email</label>
+                                <input type="email" id="new-user-email">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-user-phone">Phone Number</label>
+                                <input type="tel" id="new-user-phone" placeholder="07XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-status">Status</label>
+                                <select id="new-user-status">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary close-modal">Cancel</button>
+                            <button type="submit" class="btn-primary">Add User</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Import Data Modal -->
+        <div id="import-data-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-file-import"></i> Import Products from Excel</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="import-instructions">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Instructions:</strong> Select an Excel file containing product data. The file should have columns for:
+                                <ul>
+                                    <li><strong>Barcode</strong> (Required) - Product barcode number</li>
+                                    <li><strong>Name</strong> (Required) - Product name</li>
+                                    <li><strong>Category</strong> (Required) - Product category</li>
+                                    <li><strong>Price</strong> (Required) - Product price in KES</li>
+                                    <li><strong>Stock</strong> (Required) - Initial stock quantity</li>
+                                    <li><strong>Description</strong> (Optional) - Product description</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="download-template">
+                            <a href="#" id="download-template-btn" class="btn-secondary">
+                                <i class="fas fa-download"></i> Download Template
+                            </a>
+                            <small>Use our template to ensure proper formatting</small>
+                        </div>
+                    </div>
+                    
+                    <div class="import-form">
+                        <div class="form-group">
+                            <label for="import-file-input">Select Excel File (.xlsx, .xls, .csv)</label>
+                            <div class="file-upload">
+                                <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv">
+                                <label for="import-file-input" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose Excel file</span>
+                                </label>
+                                <div id="file-name" class="file-name">No file chosen</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="import-options">Import Options</label>
+                            <div class="import-options">
+                                <label>
+                                    <input type="checkbox" id="update-existing" checked>
+                                    Update existing products if barcode matches
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="skip-duplicates">
+                                    Skip duplicate barcodes
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="import-preview" id="import-preview" style="display: none;">
+                            <h4>Preview (First 10 rows)</h4>
+                            <div class="preview-table-container">
+                                <table class="data-table">
+                                    <thead id="preview-headers">
+                                        <tr>
+                                            <th>Barcode</th>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Price (KES)</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="preview-data">
+                                        <!-- Preview data will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="preview-stats" id="preview-stats">
+                                <!-- Stats will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="import-results" id="import-results" style="display: none;">
+                            <!-- Import results will be shown here -->
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary close-modal">Cancel</button>
+                            <button id="start-import-btn" class="btn-primary" disabled>
+                                <i class="fas fa-file-import"></i> Start Import
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <span id="notification-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
